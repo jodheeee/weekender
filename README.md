@@ -1,5 +1,7 @@
 # Weekender
 
+https://github.com/user-attachments/assets/e00f2981-0f00-4bac-a0ad-64465fa681f0
+
 **쉬는 시간에도, AI는 맡겨 둔 개발 업무를 진행합니다.**
 
 짧게 적어 둔 개발 업무를 AI로 구체화하고, 사람이 확정한 작업을 별도 Git worktree에서 실행하는 로컬 앱입니다. 웹과 Windows 데스크톱에서 사용할 수 있습니다.
