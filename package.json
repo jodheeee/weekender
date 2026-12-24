@@ -1,0 +1,57 @@
+{
+  "name": "weekender",
+  "version": "0.1.0",
+  "description": "업무 메모를 보강하고 승인된 개발 작업을 실행하는 로컬 앱",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node tools/check-readability.mjs && node tools/check-queue.mjs && node tools/check-mail-schedule.mjs",
+    "app": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "main": "desktop/main.cjs",
+  "author": "Duegosystem",
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.duegosystem.weekender",
+    "productName": "Weekender",
+    "copyright": "Copyright © 2026 Duegosystem",
+    "asar": false,
+    "directories": {
+      "output": "dist/app"
+    },
+    "files": [
+      "package.json",
+      "server/**/*",
+      "web/**/*",
+      "desktop/main.cjs",
+      "desktop/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "desktop/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Weekender",
+      "artifactName": "Weekender-Setup-${version}.${ext}"
+    }
+  }
+}

@@ -1,0 +1,403 @@
+[
+  {
+    "period": {
+      "start": "2026-12-19",
+      "end": "2026-12-20"
+    },
+    "generated": "2026-12-21T09:00:00+09:00",
+    "summary": "전체 5건 · 완료 3건 · 부분 완료 1건 · 실패 1건 · 확인 필요 2건",
+    "counts": {
+      "done": 3,
+      "partial": 1,
+      "failed": 1
+    },
+    "needsReview": [
+      {
+        "task": "로그인 화면 개선",
+        "question": "모바일 버튼도 높이를 44px로 맞출까요?",
+        "context": "모바일 기준이 없어 데스크톱에만 44px를 적용했습니다.",
+        "options": [
+          "같은 높이로",
+          "모바일은 그대로"
+        ]
+      },
+      {
+        "task": "회원 목록 응답 속도 조사",
+        "question": "다음 주말에 가입일 정렬용 인덱스를 추가할까요?",
+        "context": "조사만 요청받아 수정은 하지 않았습니다.",
+        "options": [
+          "진행",
+          "보류"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "title": "로그인 화면 개선",
+        "status": "done",
+        "duration": "38분",
+        "summary": "로그인 버튼을 정렬하고 오류 안내 문구를 통일했습니다.",
+        "subtasks": [
+          {
+            "title": "버튼 정렬 수정",
+            "status": "done"
+          },
+          {
+            "title": "오류 문구 다듬기",
+            "status": "done"
+          }
+        ],
+        "changes": [
+          "로그인 버튼과 비밀번호 찾기 링크의 기준선을 맞춤",
+          "오류 문구 3개를 같은 말투로 통일"
+        ],
+        "branch": "weekender/2026-12-19/login-screen",
+        "captures": [
+          {
+            "label": "로그인 화면 (1280px)"
+          }
+        ],
+        "verified": [
+          "화면 폭 1280px과 375px에서 전후 캡쳐를 비교했습니다.",
+          "기존 테스트 12개가 모두 통과했습니다."
+        ]
+      },
+      {
+        "title": "주간 보고서 초안 작성",
+        "status": "done",
+        "duration": "12분",
+        "summary": "이번 주 커밋 기록과 Work에서 처리한 업무로 주간 보고서 초안을 작성했습니다.",
+        "output": "runs/2026-12-19/weekly-report-draft.md",
+        "verified": [
+          "커밋 기록의 항목 수와 초안의 항목 수가 일치하는지 확인했습니다."
+        ]
+      },
+      {
+        "title": "회원 목록 응답 속도 조사",
+        "status": "done",
+        "duration": "1시간 5분",
+        "summary": "회원 목록을 조회할 때 응답이 느려지는 조건을 확인했습니다.",
+        "output": "runs/2026-12-19/member-list-latency.md",
+        "condition": "한 페이지에 100건 이상 조회할 때",
+        "symptom": "회원 목록의 응답 속도가 느려집니다.",
+        "possibleCause": "가입일 정렬용 데이터베이스 인덱스가 없어 느려지는 것으로 보입니다.",
+        "verified": [
+          "페이지당 20건, 50건, 100건, 200건으로 각각 10회 측정했습니다.",
+          "쿼리 실행 계획에서 가입일 정렬 방식을 확인했습니다."
+        ],
+        "unverified": [
+          "인덱스를 추가했을 때의 속도 변화는 측정하지 않았습니다."
+        ]
+      },
+      {
+        "title": "설정 화면 다국어 문구 정리",
+        "status": "partial",
+        "duration": "52분",
+        "summary": "한국어와 영어 문구를 정리했습니다. 일본어는 수정하지 않았습니다.",
+        "subtasks": [
+          {
+            "title": "한국어 문구 정리",
+            "status": "done"
+          },
+          {
+            "title": "영어 문구 정리",
+            "status": "done"
+          },
+          {
+            "title": "일본어 문구 정리",
+            "status": "failed"
+          }
+        ],
+        "reason": "저장소에 일본어 용어집이 없어 기존 번역과 대조할 수 없었습니다.",
+        "changes": [
+          "한국어 문구 18개, 영어 문구 18개 정리"
+        ],
+        "branch": "weekender/2026-12-19/settings-i18n",
+        "carryOver": "일본어 용어집의 위치를 알려 주세요.",
+        "verified": [
+          "설정 화면을 두 언어로 띄워 잘린 문구가 없는지 확인했습니다."
+        ]
+      },
+      {
+        "title": "결제 내역 엑셀 내보내기 오류 수정",
+        "status": "failed",
+        "duration": "25분",
+        "summary": "오류를 재현하지 못해 코드를 수정하지 않았습니다.",
+        "reason": "테스트 서버에 결제 내역이 3건뿐이어서 대량 내보내기 오류를 재현하지 못했습니다.",
+        "carryOver": "오류가 발생한 조회 건수와 기간을 알려 주세요."
+      }
+    ],
+    "carriedOver": [
+      {
+        "title": "설정 화면 다국어 문구 정리 — 일본어",
+        "reason": "일본어 용어집의 위치를 알려 주시면 다음 주말에 이어서 합니다."
+      },
+      {
+        "title": "결제 내역 엑셀 내보내기 오류 수정",
+        "reason": "오류가 났던 조건(건수, 기간)을 적어 주시면 다시 시도합니다."
+      }
+    ]
+  },
+  {
+    "period": {
+      "start": "2026-12-12",
+      "end": "2026-12-13"
+    },
+    "generated": "2026-12-14T09:00:00+09:00",
+    "summary": "전체 3건 · 완료 3건",
+    "counts": {
+      "done": 3,
+      "partial": 0,
+      "failed": 0
+    },
+    "needsReview": [],
+    "tasks": [
+      {
+        "title": "공지 목록 페이지 나눔 추가",
+        "status": "done",
+        "duration": "41분",
+        "summary": "공지 목록을 한 페이지에 20건씩 표시하고 페이지 이동 버튼을 추가했습니다.",
+        "changes": [
+          "공지 목록에 페이지 나눔 추가",
+          "마지막 페이지에서 다음 버튼 비활성화"
+        ],
+        "branch": "weekender/2026-12-12/notice-paging",
+        "captures": [
+          {
+            "label": "공지 목록 (1280px)"
+          }
+        ],
+        "verified": [
+          "공지 45건으로 1, 2, 3페이지와 범위 밖 페이지를 열어 확인했습니다."
+        ]
+      },
+      {
+        "title": "사용하지 않는 설정 값 정리",
+        "status": "done",
+        "duration": "18분",
+        "summary": "사용하지 않는 설정값 6개를 삭제했습니다.",
+        "changes": [
+          "읽는 곳이 없는 설정 값 6개 삭제"
+        ],
+        "branch": "weekender/2026-12-12/unused-config",
+        "verified": [
+          "전체 검색으로 읽는 곳이 없음을 확인하고 기존 테스트를 돌렸습니다."
+        ]
+      },
+      {
+        "title": "주간 보고서 초안 작성",
+        "status": "done",
+        "duration": "11분",
+        "summary": "이번 주 커밋 기록으로 주간 보고서 초안을 작성했습니다.",
+        "output": "runs/2026-12-12/weekly-report-draft.md",
+        "verified": [
+          "커밋 기록의 항목 수와 초안의 항목 수가 일치하는지 확인했습니다."
+        ]
+      }
+    ],
+    "carriedOver": []
+  },
+  {
+    "period": {
+      "start": "2026-12-05",
+      "end": "2026-12-06"
+    },
+    "generated": "2026-12-07T09:00:00+09:00",
+    "summary": "전체 4건 · 완료 3건 · 실패 1건 · 확인 필요 1건",
+    "counts": {
+      "done": 3,
+      "partial": 0,
+      "failed": 1
+    },
+    "needsReview": [
+      {
+        "task": "검색창 자동 완성",
+        "question": "자동 완성 후보를 최대 몇 개까지 보여 줄까요?",
+        "context": "기준이 없어 8개로 두었습니다.",
+        "options": [
+          "8개 유지",
+          "5개로"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "title": "검색창 자동 완성",
+        "status": "done",
+        "duration": "1시간 12분",
+        "summary": "두 글자 이상 입력하면 자동 완성 후보가 표시됩니다.",
+        "changes": [
+          "검색창에 자동 완성 목록 추가",
+          "방향키와 Enter로 고르기"
+        ],
+        "branch": "weekender/2026-12-05/search-suggest",
+        "captures": [
+          {
+            "label": "검색창 (1280px)"
+          }
+        ],
+        "verified": [
+          "한글 조합 중 입력, 빠른 연속 입력, 결과 없음 세 경우를 확인했습니다."
+        ]
+      },
+      {
+        "title": "오류 페이지 문구 정리",
+        "status": "done",
+        "duration": "16분",
+        "summary": "404와 500 오류 페이지의 안내 문구를 다듬었습니다.",
+        "changes": [
+          "오류 페이지 문구 2개 수정"
+        ],
+        "branch": "weekender/2026-12-05/error-pages",
+        "verified": [
+          "두 페이지를 직접 띄워 확인했습니다."
+        ]
+      },
+      {
+        "title": "의존성 버전 조사",
+        "status": "done",
+        "duration": "34분",
+        "summary": "업데이트할 수 있는 패키지 9개를 정리했습니다. 버전은 변경하지 않았습니다.",
+        "output": "runs/2026-12-05/dependency-review.md",
+        "verified": [
+          "패키지별 변경 기록에서 호환성이 깨지는 변경이 있는지 확인했습니다."
+        ]
+      },
+      {
+        "title": "이미지 업로드 용량 제한 수정",
+        "status": "failed",
+        "duration": "20분",
+        "summary": "이미지 업로드 용량 제한을 변경하지 않았습니다.",
+        "reason": "서버 설정과 화면 코드 중 어느 값을 따를지 지시서에 명시되지 않았습니다.",
+        "carryOver": "최대 업로드 용량을 MB 단위로 알려 주세요."
+      }
+    ],
+    "carriedOver": [
+      {
+        "title": "이미지 업로드 용량 제한 수정",
+        "reason": "제한 용량을 몇 MB로 할지 알려 주시면 다시 시도합니다."
+      }
+    ]
+  },
+  {
+    "period": {
+      "start": "2026-11-28",
+      "end": "2026-11-29"
+    },
+    "generated": "2026-11-30T09:00:00+09:00",
+    "summary": "전체 2건 · 완료 1건 · 부분 완료 1건",
+    "counts": {
+      "done": 1,
+      "partial": 1,
+      "failed": 0
+    },
+    "needsReview": [],
+    "tasks": [
+      {
+        "title": "관리자 메뉴 순서 변경",
+        "status": "done",
+        "duration": "14분",
+        "summary": "요청한 순서대로 관리자 메뉴 7개를 배치했습니다.",
+        "changes": [
+          "관리자 메뉴 7개 순서 변경"
+        ],
+        "branch": "weekender/2026-11-28/admin-menu",
+        "captures": [
+          {
+            "label": "관리자 메뉴 (1280px)"
+          }
+        ],
+        "verified": [
+          "메뉴를 열어 순서와 이동을 확인했습니다."
+        ]
+      },
+      {
+        "title": "테스트 누락 구간 보강",
+        "status": "partial",
+        "duration": "1시간 30분",
+        "summary": "4개 모듈 중 2개에 테스트를 추가했습니다.",
+        "subtasks": [
+          {
+            "title": "날짜 계산 모듈",
+            "status": "done"
+          },
+          {
+            "title": "권한 확인 모듈",
+            "status": "done"
+          },
+          {
+            "title": "파일 내보내기 모듈",
+            "status": "failed"
+          },
+          {
+            "title": "알림 발송 모듈",
+            "status": "failed"
+          }
+        ],
+        "reason": "남은 두 모듈은 외부 서비스를 호출합니다.",
+        "changes": [
+          "테스트 23개 추가"
+        ],
+        "branch": "weekender/2026-11-28/test-coverage",
+        "carryOver": "테스트에서 외부 서비스 호출을 어떻게 대신할지 정해 주세요.",
+        "verified": [
+          "추가한 테스트와 기존 테스트가 모두 통과했습니다."
+        ]
+      }
+    ],
+    "carriedOver": [
+      {
+        "title": "테스트 누락 구간 보강 — 내보내기, 알림 모듈",
+        "reason": "외부 서비스 호출을 테스트에서 어떻게 대신할지 정해 주시면 이어서 합니다."
+      }
+    ]
+  },
+  {
+    "period": {
+      "start": "2026-11-21",
+      "end": "2026-11-22"
+    },
+    "generated": "2026-11-23T09:00:00+09:00",
+    "summary": "전체 2건 · 완료 2건",
+    "counts": {
+      "done": 2,
+      "partial": 0,
+      "failed": 0
+    },
+    "needsReview": [],
+    "tasks": [
+      {
+        "title": "표 머리글 고정",
+        "status": "done",
+        "duration": "22분",
+        "summary": "표를 아래로 스크롤해도 머리글이 보입니다.",
+        "changes": [
+          "목록 표 3곳의 머리글 고정"
+        ],
+        "branch": "weekender/2026-11-21/sticky-header",
+        "captures": [
+          {
+            "label": "회원 목록 표 (1280px)"
+          }
+        ],
+        "verified": [
+          "100행 표를 끝까지 내려 확인했습니다."
+        ]
+      },
+      {
+        "title": "로그 메시지 맞춤법 정리",
+        "status": "done",
+        "duration": "9분",
+        "summary": "로그 메시지의 오탈자 14개를 수정했습니다.",
+        "changes": [
+          "로그 메시지 오탈자 14개 수정"
+        ],
+        "branch": "weekender/2026-11-21/log-typos",
+        "verified": [
+          "바뀐 줄이 문자열뿐인지 비교로 확인했습니다."
+        ]
+      }
+    ],
+    "carriedOver": []
+  }
+]
